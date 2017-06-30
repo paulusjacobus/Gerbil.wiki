@@ -4,29 +4,29 @@ This will be here soon!
 
 ## Supported G-Codes in Gerbils firmware (Grbl1.1e)
 
-G0, G1: Linear Motions
-G2, G3: Arc and Helical Motions
-G4: Dwell
-G10 L2, G10 L20: Set Work Coordinate Offsets
-G17, G18, G19: Plane Selection
-G20, G21: Units
-G28, G30: Go to Pre-Defined Position
-G28.1, G30.1: Set Pre-Defined Position
-G38.2: Probing
-G38.3, G38.4, G38.5: Probing
-G40: Cutter Radius Compensation Modes OFF (Only)
-G43.1, G49: Dynamic Tool Length Offsets
-G53: Move in Absolute Coordinates
-G54, G55, G56, G57, G58, G59: Work Coordinate Systems
-G61: Path Control Modes
-G80: Motion Mode Cancel
-G90, G91: Distance Modes
-G91.1: Arc IJK Distance Modes
-G92: Coordinate Offset
-G92.1: Clear Coordinate System Offsets
-G93, G94: Feedrate Modes
-M0, M2, M30: Program Pause and End
-M3, M4, M5: Spindle Control
+    G0, G1: Linear Motions
+    G2, G3: Arc and Helical Motions
+    G4: Dwell
+    G10 L2, G10 L20: Set Work Coordinate Offsets
+    G17, G18, G19: Plane Selection
+    G20, G21: Units
+    G28, G30: Go to Pre-Defined Position
+    G28.1, G30.1: Set Pre-Defined Position
+    G38.2: Probing
+    G38.3, G38.4, G38.5: Probing
+    G40: Cutter Radius Compensation Modes OFF (Only)
+    G43.1, G49: Dynamic Tool Length Offsets
+    G53: Move in Absolute Coordinates
+    G54, G55, G56, G57, G58, G59: Work Coordinate Systems
+    G61: Path Control Modes
+    G80: Motion Mode Cancel
+    G90, G91: Distance Modes
+    G91.1: Arc IJK Distance Modes
+    G92: Coordinate Offset
+    G92.1: Clear Coordinate System Offsets
+    G93, G94: Feedrate Modes
+    M0, M2, M30: Program Pause and End
+    M3, M4, M5: Spindle Control
 
 ### Laser Mode Overview
 
@@ -44,7 +44,7 @@ To Disable: Send Grbl a $32=0 command.
 ### Laser Power range
 
 To send the appropriate range for the laser you need to calibrate this setting.
-Default it is set to 2000. Follow the calibration guide on the awesome.tech site to get the best results.
+Default it is set to 2000. Follow the calibration guide on awesome.tech/k40-engraving-calibration-instructions/ to get the best results.
 
     $30=2000
 
@@ -82,9 +82,9 @@ Grbl will move continuously through consecutive motion commands when programmed 
 
 Example: The following set of g-code commands will not pause between each of them when laser mode is enabled, but will pause when disabled.
 
- G1 X10 S100 F50
- G1 X0 S90
- G2 X0 I5 S80
+    G1 X10 S100 F50
+    G1 X0 S90
+    G2 X0 I5 S80
 Grbl will enforce a laser mode motion stop in a few circumstances. Primarily to ensure alterations stay in sync with the G-code program.
 
 Any M3, M4, M5 spindle state change.
