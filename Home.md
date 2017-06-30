@@ -44,7 +44,7 @@ To Disable: Send Grbl a $32=0 command.
 ### Laser Power range
 
 To send the appropriate range for the laser you need to calibrate this setting.
-Default it is set to 2000. Follow the calibration guide on awesome.tech/k40-engraving-calibration-instructions/ to get the best results.
+Default it is set to 2000. Follow the calibration guide on [awesome.tech](awesome.tech/k40-engraving-calibration-instructions/) awesome.tech/k40-engraving-calibration-instructions/ to get the best results.
 
     $30=2000
 
