@@ -1,8 +1,8 @@
-Welcome to the Gerbil wiki!
+# Welcome to the Gerbil wiki!
 
 This will be here soon!
 
-Supported G-Codes in Gerbils firmware (Grbl1.1e)
+## Supported G-Codes in Gerbils firmware (Grbl1.1e)
 
 G0, G1: Linear Motions
 G2, G3: Arc and Helical Motions
@@ -28,7 +28,7 @@ G93, G94: Feedrate Modes
 M0, M2, M30: Program Pause and End
 M3, M4, M5: Spindle Control
 
-Laser Mode Overview
+### Laser Mode Overview
 
 The main difference between default Grbl operation and the laser mode is how the spindle/laser output is controlled with motions involved. Every time a spindle state M3 M4 M5 or spindle speed Sxxx is altered, Grbl would come to a stop, allow the spindle to change, and then continue. This is the normal operating procedure for a milling machine spindle. It needs time to change speeds.
 
@@ -38,20 +38,21 @@ Enabling or disabling Grbl's laser mode is easy. Just alter the $32 Grbl setting
 
 To Enable: Send Grbl a $32=1 command.
 To Disable: Send Grbl a $32=0 command.
-WARNING: If you switch back from laser mode to a spindle for milling, you MUST disable laser mode by sending Grbl a $32=0 command. Milling operations require the spindle to get up to the right rpm to cut correctly and to be safe, helping to prevent a tool from breaking and flinging metal shards everywhere. With laser mode disabled, Grbl will briefly pause upon any spindle speed or state change to give the spindle a chance to get up to speed before continuing.
 
-Laser Power range $30
+    $32=1
+
+### Laser Power range
 
 To send the appropriate range for the laser you need to calibrate this setting.
 Default it is set to 2000. Follow the calibration guide on the awesome.tech site to get the best results.
 
-$30=2000
+    $30=2000
 
 - When too dark or burning during engraving, set this higher i.e. 2500
 - When this is too light (black is not black) the set this value to a lower value i.e. 1500 etc.
 - Iterate until you hit a sweet spot for the right levels of gray engraving. That's it!
 
-Laser Mode Operation
+### Laser Mode Operation
 
 When laser mode is enabled, Grbl controls laser power by varying the 0-5V voltage from the spindle PWM D11 pin. 0V should be treated as disabled, while 5V is full power. Intermediate output voltages are also assumed to be linear with laser power, such that 2.5V is approximate 50% laser power. (A compile time option exists to shift this linear model to start at a non-zero voltage.)
 
@@ -59,7 +60,7 @@ By default, the spindle PWM frequency is 1kHz, which is the recommended PWM freq
 
 The laser is enabled with the M3 spindle CW and M4 spindle CCW commands. These enable two different laser modes that are advantageous for different reasons each.
 
-M3 Constant Laser Power Mode:
+### M3 Constant Laser Power Mode: (not used by the Inkscape plugins but mentioned here for tinkerers)
 
 Constant laser power mode simply keeps the laser power as programmed, regardless if the machine is moving, accelerating, or stopped. This provides better control of the laser state. With a good G-code program, this can lead to more consistent cuts in more difficult materials.
 
@@ -67,7 +68,7 @@ For a clean cut and prevent scorching with M3 constant power mode, it's a good i
 
 NOTE: M3 can be used to keep the laser on for focusing.
 
-M4 Dynamic Laser Power Mode:
+### M4 Dynamic Laser Power Mode: (used within the Inkscape plugins)
 
 Dynamic laser power mode will automatically adjust laser power based on the current speed relative to the programmed rate. It essentially ensures the amount of laser energy along a cut is consistent even though the machine may be stopped or actively accelerating. This is very useful for clean, precise engraving and cutting on simple materials across a large range of G-code generation methods by CAM programs. It will generally run faster and may be all you need to use.
 
